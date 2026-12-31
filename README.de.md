@@ -1,0 +1,67 @@
+<div align="center">
+
+# ❄️ snowfire 🔥
+
+**Schnee, Kaminfeuer und Silvester-Feuerwerk in deinem Terminal.**
+
+[🇬🇧 Read in English](README.md)
+
+![Countdown bis Mitternacht mit Feuerwerk über der Stadt](docs/silvester.gif)
+
+</div>
+
+Eine einzige Python-Datei, reines ASCII, keine Zusatzpakete. Lass es einfach laufen,
+dann macht der Autopilot die Show. Oder **scrolle: Je schneller es läuft, desto mehr
+passiert.**
+
+## Starten
+
+```sh
+git clone https://github.com/EngineGames-Development/snowfire.git
+cd snowfire
+python snowfire.py
+```
+
+## Die Szenen
+
+**❄️ Schnee:** Ein Dorf im Schnee mit Tieren, Schlitten, Zug und Ufo. Der Himmel folgt
+deiner Uhrzeit, der Mond zeigt die **echte heutige Mondphase**, und manchmal gibt es
+Nordlicht.
+
+![Verschneites Dorf mit Nordlicht](docs/snow.gif)
+
+**🔥 Kamin:** Die Katze schläft am Feuer, bis eine Maus auftaucht. Bei hohem Tempo kommt
+der Weihnachtsmann durch den Schornstein.
+
+![Kamin mit Katze und Maus](docs/fire.gif)
+
+**🎆 Silvester:** Feuerwerk mit aktuellem Jahr und Uhrzeit, Countdown am 31. Dezember und
+großem Finale um Mitternacht. Die Drohnen schreiben auch deinen eigenen Text:
+
+```sh
+python snowfire.py silvester --message "Hallo Mia"
+```
+
+![Drohnen schreiben HALLO GITHUB](docs/drones.gif)
+
+## Tasten
+
+| Taste | Wirkung |
+|---|---|
+| Mausrad, `↑` `↓` | Schneller / langsamer (x0.25 bis x8) |
+| `←` `→` | Wind |
+| `1` `2` `3` | Schnee, Kamin, Silvester |
+| `a` | Autopilot an / aus |
+| `t` | Tageszeit in der Schneeszene |
+| `n` | Countdown ausprobieren |
+| `Leertaste` `h` `q` | Pause, Hilfe, Beenden |
+
+Der Autopilot wechselt alle 45 Sekunden die Szene und verändert das Tempo. Wenn du
+selbst steuerst, wartet er 30 Sekunden. Am 31. Dezember schaltet er ab 23:55 Uhr von
+selbst zum Feuerwerk.
+
+Alles Weitere steht in der [englischen README](README.md).
+
+## Lizenz
+
+[MIT](LICENSE)

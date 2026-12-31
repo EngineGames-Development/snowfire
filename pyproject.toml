@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snowfire"
+version = "1.0.0"
+description = "Snow, a fireplace and New Year's fireworks in your terminal, in the spirit of asciiquarium"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "EngineGames-Development" }]
+keywords = ["ascii", "terminal", "animation", "snow", "fireplace", "fireworks", "new-year"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/EngineGames-Development/snowfire"
+
+[project.scripts]
+snowfire = "snowfire:main"
+
+[tool.setuptools]
+py-modules = ["snowfire"]
