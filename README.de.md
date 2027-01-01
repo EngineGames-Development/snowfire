@@ -14,13 +14,28 @@ Eine einzige Python-Datei, reines ASCII, keine Zusatzpakete. Lass es einfach lau
 dann macht der Autopilot die Show. Oder **scrolle: Je schneller es läuft, desto mehr
 passiert.**
 
-## Starten
+## Installieren
+
+**Linux und macOS:**
 
 ```sh
-git clone https://github.com/EngineGames-Development/snowfire.git
-cd snowfire
-python snowfire.py
+curl -fsSL https://raw.githubusercontent.com/EngineGames-Development/snowfire/main/install.sh | sh
 ```
+
+**Windows** (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/EngineGames-Development/snowfire/main/install.ps1 | iex
+```
+
+Danach einfach `snowfire` eintippen. Du brauchst Python ab Version 3.10.
+
+Der Installer legt snowfire in `~/.local/bin` ab und trägt den Ordner in den `PATH` ein,
+falls er dort fehlt. Admin-Rechte braucht er nicht. Zum Aktualisieren den Befehl noch
+einmal ausführen, zum Entfernen die `snowfire`-Dateien in dem Ordner löschen.
+
+<details>
+<summary><b>Lieber mit einem Paketmanager</b> (apt, Arch, Homebrew, Scoop, pipx)</summary>
 
 **Debian ab 12 und Ubuntu ab 22.04:** einmal die signierte Paketquelle hinzufügen,
 danach kommen neue Versionen mit dem normalen `apt upgrade`:
@@ -32,15 +47,10 @@ sudo apt update
 sudo apt install snowfire
 ```
 
-**Jedes andere Linux** mit Python ab 3.10 (Fedora, openSUSE, Alpine, Arch und mehr):
-
-```sh
-sudo curl -fLo /usr/local/bin/snowfire https://github.com/EngineGames-Development/snowfire/releases/latest/download/snowfire.py
-sudo chmod 755 /usr/local/bin/snowfire
-```
-
 Für das **Arch-Paket, Homebrew, Scoop und pipx** stehen die Befehle in der
 [englischen README](README.md#install).
+
+</details>
 
 ## Die Szenen
 

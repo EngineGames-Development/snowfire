@@ -26,3 +26,52 @@ jobs:
         run: |
           python -m pip install .
           snowfire --help
+
+  # The one-line installers, run twice, then the command in a new shell
+  installer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: |
+          export SHELL=/bin/bash
+          sh < install.sh
+          sh < install.sh
+          bash -ic 'snowfire --version' || bash -lc 'snowfire --version'
+
+  installer-alpine:
+    runs-on: ubuntu-latest
+    container: alpine:latest
+    steps:
+      - run: apk add python3
+      - uses: actions/checkout@v7
+      - run: sh < install.sh && snowfire --version
+
+  installer-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Windows PowerShell
+        shell: powershell
+        run: |
+          $before = [Environment]::GetEnvironmentVariable('Path', 'User')
+          Get-Content -Raw install.ps1 | Invoke-Expression
+          $after = [Environment]::GetEnvironmentVariable('Path', 'User')
+          if (@($after -split ';' | Where-Object { $_ -eq "$HOME\.local\bin" }).Count -ne 1) { throw "PATH: $after" }
+          if ($before -and -not $after.StartsWith($before.TrimEnd(';'))) { throw 'The old PATH was changed' }
+          snowfire --version
+          if ($LASTEXITCODE) { exit 1 }
+      - name: PowerShell 7, as an update
+        shell: pwsh
+        run: |
+          $before = [Environment]::GetEnvironmentVariable('Path', 'User')
+          Get-Content -Raw install.ps1 | Invoke-Expression
+          if ([Environment]::GetEnvironmentVariable('Path', 'User') -ne $before) { throw 'PATH was changed again' }
+          cmd /c "snowfire --version"
+          if ($LASTEXITCODE) { exit 1 }

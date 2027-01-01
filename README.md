@@ -21,11 +21,31 @@ puts on a show, or **scroll to speed it up: the faster it goes, the more happens
 
 ## Install
 
+**Linux and macOS:**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/EngineGames-Development/snowfire/main/install.sh | sh
+```
+
+**Windows** (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/EngineGames-Development/snowfire/main/install.ps1 | iex
+```
+
+Then type `snowfire`. That's it. You need Python 3.10 or newer.
+
+The installer ([sh](install.sh), [ps1](install.ps1)) puts snowfire in `~/.local/bin`
+and adds that folder to your `PATH` if it is missing. It needs no admin rights.
+Run it again to update. To uninstall, delete the `snowfire` files from that folder.
+
+<details>
+<summary><b>Use a package manager instead</b> (apt, Arch, Homebrew, Scoop, pipx)</summary>
+
 | System | Command |
 |---|---|
 | **Debian, Ubuntu** (apt) | see below |
 | **Arch Linux** | see below |
-| **Fedora, openSUSE, Alpine and others** | see below |
 | **macOS, Linux** (Homebrew) | `brew tap EngineGames-Development/snowfire https://github.com/EngineGames-Development/snowfire`<br>`brew install EngineGames-Development/snowfire/snowfire` |
 | **Windows** (Scoop) | `scoop bucket add snowfire https://github.com/EngineGames-Development/snowfire`<br>`scoop install snowfire/snowfire` |
 | **Anywhere** (pipx) | `pipx install git+https://github.com/EngineGames-Development/snowfire.git` |
@@ -48,17 +68,12 @@ cd snowfire/packaging/arch
 makepkg -si
 ```
 
-On any other Linux with Python 3.10 or newer, install the single file:
-
-```sh
-sudo curl -fLo /usr/local/bin/snowfire https://github.com/EngineGames-Development/snowfire/releases/latest/download/snowfire.py
-sudo chmod 755 /usr/local/bin/snowfire
-```
-
 Prefer a plain download? Every [release](https://github.com/EngineGames-Development/snowfire/releases/latest)
 has the `.deb` as well.
 
-Then run `snowfire`. Or skip installing and run the single file directly:
+</details>
+
+Or skip installing and run the single file directly:
 
 ```sh
 git clone https://github.com/EngineGames-Development/snowfire.git
