@@ -24,6 +24,8 @@ puts on a show, or **scroll to speed it up: the faster it goes, the more happens
 | System | Command |
 |---|---|
 | **Debian, Ubuntu** (apt) | see below |
+| **Arch Linux** | see below |
+| **Fedora, openSUSE, Alpine and others** | see below |
 | **macOS, Linux** (Homebrew) | `brew tap EngineGames-Development/snowfire https://github.com/EngineGames-Development/snowfire`<br>`brew install EngineGames-Development/snowfire/snowfire` |
 | **Windows** (Scoop) | `scoop bucket add snowfire https://github.com/EngineGames-Development/snowfire`<br>`scoop install snowfire/snowfire` |
 | **Anywhere** (pipx) | `pipx install git+https://github.com/EngineGames-Development/snowfire.git` |
@@ -38,7 +40,22 @@ sudo apt update
 sudo apt install snowfire
 ```
 
-Prefer a single file? Every [release](https://github.com/EngineGames-Development/snowfire/releases/latest)
+On Arch Linux, build the package from this repository:
+
+```sh
+git clone https://github.com/EngineGames-Development/snowfire.git
+cd snowfire/packaging/arch
+makepkg -si
+```
+
+On any other Linux with Python 3.10 or newer, install the single file:
+
+```sh
+sudo curl -fLo /usr/local/bin/snowfire https://github.com/EngineGames-Development/snowfire/releases/latest/download/snowfire.py
+sudo chmod 755 /usr/local/bin/snowfire
+```
+
+Prefer a plain download? Every [release](https://github.com/EngineGames-Development/snowfire/releases/latest)
 has the `.deb` as well.
 
 Then run `snowfire`. Or skip installing and run the single file directly:

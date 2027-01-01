@@ -32,7 +32,14 @@ sudo apt update
 sudo apt install snowfire
 ```
 
-Für **Homebrew, Scoop und pipx** stehen die Befehle in der
+**Jedes andere Linux** mit Python ab 3.10 (Fedora, openSUSE, Alpine, Arch und mehr):
+
+```sh
+sudo curl -fLo /usr/local/bin/snowfire https://github.com/EngineGames-Development/snowfire/releases/latest/download/snowfire.py
+sudo chmod 755 /usr/local/bin/snowfire
+```
+
+Für das **Arch-Paket, Homebrew, Scoop und pipx** stehen die Befehle in der
 [englischen README](README.md#install).
 
 ## Die Szenen

@@ -1,0 +1,22 @@
+# Maintainer: EngineGames-Development
+pkgname=snowfire
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Snow, a fireplace and New Year's fireworks in your terminal"
+arch=('any')
+url="https://github.com/EngineGames-Development/snowfire"
+license=('MIT')
+depends=('python')
+_raw="https://raw.githubusercontent.com/EngineGames-Development/snowfire/v$pkgver"
+source=("snowfire-$pkgver.py::$_raw/snowfire.py"
+        "LICENSE-$pkgver::$_raw/LICENSE"
+        "snowfire-$pkgver.1::$_raw/packaging/snowfire.1")
+sha256sums=('2c95287221b85b8529468a251c7078760c82dfb52af8126242fc9131af61a998'
+            '35b53dcb065d083ed1ca241518c0b452a4a8e55af4534bf7b7c072e47421a5b1'
+            'a07f1faa643867b6a5a8069a761bb91545fb288d89f4c613564d61027e8a0bbf')
+
+package() {
+  install -Dm755 "snowfire-$pkgver.py" "$pkgdir/usr/bin/snowfire"
+  install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "snowfire-$pkgver.1" "$pkgdir/usr/share/man/man1/snowfire.1"
+}

@@ -24,6 +24,8 @@ jobs:
             grep -q "$sha" "$file"
             grep -q "/v$version/snowfire.py" "$file"
           done
+          grep -q "^pkgver=$version$" packaging/arch/PKGBUILD
+          grep -q "$sha" packaging/arch/PKGBUILD
       - run: python3 -m unittest discover -s tests
       - run: packaging/build_deb.sh
       - run: gh release create "$GITHUB_REF_NAME" dist/*.deb snowfire.py --verify-tag --generate-notes
