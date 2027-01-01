@@ -1,0 +1,35 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Date: Fri, 01 Jan 2027 00:26:58 +0000
+Label: snowfire
+Origin: snowfire
+Suite: stable
+MD5Sum:
+ f9a4caa15660d1668429e69e2bd9abc2              824 Packages
+ b54518c0362bd6d210cf985338843edf              563 Packages.gz
+SHA1:
+ 02f221252862937e250a1d072d497a8888b8fbe7              824 Packages
+ c8bf794f5680d3b6faad9cb5a3a9baed33f02165              563 Packages.gz
+SHA256:
+ 25fa6dc65c6c1260c9116077006757a2cfa5c649384deb0b7569da7261cab149              824 Packages
+ 6f5b524d5ad8a3e0ac095ad21c0fb3edc199e087cba1764cb25227622ee2c32c              563 Packages.gz
+SHA512:
+ 1d7b0abf8969f420043f344aa0eeee638c7438adfb82cf912e24210e5c52f3e0d7815a0968a412025d2c22a5fe01abf34418ecbccb32f14d5cee7edb833c23b2              824 Packages
+ 07d6ca7439172769c012851d88dcf371e29cf7fb00f12cd19c1a565113435996ee4fa50d9b6a5d256384bea605b8964707a5be1b18255fd27d53e0d3615edb89              563 Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEE8FYgcRi1jOn/9utllsU3RnK52asFAms28tIACgkQlsU3RnK5
+2auXcRAAui95IBtkfBNJdJ9ifk/yXCuZ25PLaTgEcsonPLPgSeBWxc56+iYHbZ6F
+nsjHA6fn/ySmdVumMd99+mH3kI+ZVUmICC3Us1Ug3Qds+F6J+IwSbGmy4D5VSwhQ
+xJ6sFqqGTpTsxqvXnou2tIhsIKB8j+cL2e33fdZBfCCf//Z71qbTVQE0ysAEXY3F
+Jis2v9mRRPjRsQVNi/GIoRKFVSh1ahE7wpEVjJaFd9VOqFhK7Ljl4+jkbsiTLqGc
+MXsBWHSYEyj6SktH0p3KTk1F2Ts1vwniJKCStqva5ySKmErMvmtofVcvnBBmV4i6
+WuoO74jTDSWLuEJ/VQXyfTwuTDdZPGTvFwm+sGtJUt6F4QdAehflc7TsY3s2rWs0
+RtpB3PPXpW1OZivUkWFNmft4r6TNRQc55eQkHOL93c4yoa2sk1RTvvFsu/+ZUPmn
+OG0Z2jkBZZcLi3l2KrdbLDYMnieTdvIs66CHW4GZKFDLUidgNu7mnGakF42xm1dr
+PjHfb2P+extvftDYLVglAJ18xmzfVJHooakxuZG4EonXHdJYj5FAE73t0A4DaL25
+mbBHCOw+WIiAFMYcbmxTXfxyPlHBy4h34PUlg3Zar11AII+MO1Ly+5gifjU8Mr9u
+B6PtqdvWLZDmP7t5qwyR5TxLhOBEz1/cAgZTATzUNU3a0NDKnmI=
+=WJGp
+-----END PGP SIGNATURE-----

@@ -1,0 +1,18 @@
+Package: snowfire
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: games
+Maintainer: EngineGames-Development <201167267+EngineGames-Development@users.noreply.github.com>
+Depends: python3 (>= 3.10)
+Filename: snowfire_1.0.0_all.deb
+Size: 16880
+MD5sum: 1bc9719146b5394d2fd396c08f77a118
+SHA1: b8f7c7a4fac090b740c38bf5cf6e364f42c678f3
+SHA256: 059d6356adee2484bbc5a477c84604a78d5b4bad1510277463bfcfad95d12bc8
+SHA512: 4a402463785354ab7a087132f2587164a514914c64b03b77cbc061e148f9eb2a921cc2cbe7185ea10fbce0ad6f428bd3883da163c247df151d11fedaa1828195
+Homepage: https://github.com/EngineGames-Development/snowfire
+Description: snow, fireplace and New Year's fireworks in the terminal
+ An ASCII animation in the spirit of asciiquarium. The faster it runs, the
+ more happens. An autopilot changes scenes and speed by itself.
+
