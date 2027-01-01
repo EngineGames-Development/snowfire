@@ -32,8 +32,8 @@ On Debian 12+ or Ubuntu 22.04+, add the signed package source once. New versions
 then arrive with your normal `apt upgrade`:
 
 ```sh
-sudo curl -fsSLo /usr/share/keyrings/snowfire.gpg https://enginegames-development.github.io/snowfire/snowfire.gpg
-echo "deb [signed-by=/usr/share/keyrings/snowfire.gpg] https://enginegames-development.github.io/snowfire/apt ./" | sudo tee /etc/apt/sources.list.d/snowfire.list
+sudo curl -fsSLo /usr/share/keyrings/snowfire.gpg https://raw.githubusercontent.com/EngineGames-Development/snowfire/apt/snowfire.gpg
+echo "deb [signed-by=/usr/share/keyrings/snowfire.gpg] https://raw.githubusercontent.com/EngineGames-Development/snowfire/apt ./" | sudo tee /etc/apt/sources.list.d/snowfire.list
 sudo apt update
 sudo apt install snowfire
 ```

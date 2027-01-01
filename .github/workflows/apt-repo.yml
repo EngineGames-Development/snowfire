@@ -1,6 +1,7 @@
 name: apt repository
 
-# Publishes all released .deb files as a signed apt repository on GitHub Pages.
+# Publishes all released .deb files as a signed apt repository in the
+# branch "apt". That branch holds plain files only, there is no website.
 # The release workflow starts this after each release.
 on:
   workflow_dispatch:
@@ -8,12 +9,14 @@ on:
 permissions:
   contents: read
 
-concurrency: pages
+concurrency: apt-repo
 
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - name: Download every released package
@@ -28,26 +31,21 @@ jobs:
         env:
           KEY: ${{ secrets.APT_SIGNING_KEY }}
       - run: sh packaging/build_apt_repo.sh
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v5
+      - name: Replace the contents of the apt branch
+        run: |
+          cd site
+          git init -q -b apt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "apt repository for ${GITHUB_SHA}"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apt
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   # Follows the instructions from the README on clean systems.
   test:
-    needs: deploy
+    needs: build
     strategy:
       fail-fast: false
       matrix:
@@ -58,9 +56,9 @@ jobs:
       - run: |
           apt-get update
           apt-get install -y curl ca-certificates
-          site=https://enginegames-development.github.io/snowfire
+          site=https://raw.githubusercontent.com/EngineGames-Development/snowfire/apt
           curl -fsSLo /usr/share/keyrings/snowfire.gpg --retry 8 --retry-all-errors $site/snowfire.gpg
-          echo "deb [signed-by=/usr/share/keyrings/snowfire.gpg] $site/apt ./" > /etc/apt/sources.list.d/snowfire.list
+          echo "deb [signed-by=/usr/share/keyrings/snowfire.gpg] $site ./" > /etc/apt/sources.list.d/snowfire.list
           apt-get update -o APT::Update::Error-Mode=any
           apt-get install -y snowfire
           snowfire --version
