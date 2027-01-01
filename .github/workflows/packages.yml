@@ -1,0 +1,61 @@
+name: Packages
+
+# Installs the published packages the way a user would.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to test, such as v1.0.0
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag }}
+
+jobs:
+  apt:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:12", "debian:13", "ubuntu:22.04", "ubuntu:24.04"]
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    steps:
+      - run: |
+          apt-get update
+          apt-get install -y curl ca-certificates
+          curl -fLO "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/snowfire_${TAG#v}_all.deb"
+          apt-get install -y ./snowfire_*.deb
+          snowfire --version
+          apt-get remove -y snowfire
+          test ! -e /usr/bin/snowfire
+
+  homebrew:
+    runs-on: macos-latest
+    steps:
+      - run: |
+          brew tap "$GITHUB_REPOSITORY" "https://github.com/$GITHUB_REPOSITORY"
+          brew install "$GITHUB_REPOSITORY/snowfire"
+          snowfire --version
+          brew test "$GITHUB_REPOSITORY/snowfire"
+
+  scoop:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: |
+          Invoke-RestMethod https://get.scoop.sh -OutFile install.ps1
+          ./install.ps1 -RunAsAdmin
+          $env:PATH = "$HOME\scoop\shims;$env:PATH"
+          scoop bucket add snowfire "https://github.com/$env:GITHUB_REPOSITORY"
+          scoop install snowfire/snowfire
+          snowfire --version
+          if ($LASTEXITCODE) { exit 1 }
