@@ -75,6 +75,19 @@ selbst zum Feuerwerk.
 
 Alles Weitere steht in der [englischen README](README.md).
 
+## Blinkende Lichter
+
+Das Feuerwerk flackert und blitzt, bei hohem Tempo noch mehr. Wenn du empfindlich auf
+Lichtblitze reagierst, nimm lieber Schnee oder Kamin: `snowfire snow --no-auto --speed 0.5`
+
+## Datenschutz
+
+snowfire sammelt keine Daten, baut keine Internetverbindung auf und schreibt keine
+Dateien. Es liest nur die Uhr deines Computers. Downloads und Updates kommen von GitHub,
+dort gilt die Datenschutzerklärung von GitHub.
+
 ## Lizenz
 
-[MIT](LICENSE)
+[MIT](LICENSE). Inspiriert von asciiquarium von Kirk Baucom, aber ein unabhängiges
+Projekt ohne dessen Code oder Figuren. Weitere Hinweise stehen in der
+[englischen README](README.md#license-and-credits).

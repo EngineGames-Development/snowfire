@@ -142,6 +142,28 @@ automatically:
 
 The numbers are the minimum speed and how fast it moves; `"ground"` can also be `"sky"`.
 
-## License
+## Flashing lights
 
-[MIT](LICENSE)
+The fireworks flicker and flash, more so at high speed. If you are sensitive to
+flashing lights, prefer the snow or fireplace scene with
+`snowfire snow --no-auto --speed 0.5`.
+
+## Privacy
+
+snowfire collects nothing, makes no network connections and writes no files. It only
+reads your computer's clock. Downloads and updates come from GitHub, where
+[GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+applies.
+
+## License and credits
+
+[MIT](LICENSE). You may use, change and share it, also commercially, as long as the
+licence text stays with it. It comes without any warranty.
+
+- Inspired by [asciiquarium](https://robobunny.com/projects/asciiquarium/html/) by
+  Kirk Baucom. snowfire is an independent project, not affiliated with it, and
+  contains none of its code or artwork.
+- The flames reimplement the well-known fire effect from the PlayStation version of
+  Doom. No original code or assets are used.
+- The images are rendered with Cascadia Mono (SIL Open Font License). No font is included.
+- All product names belong to their owners and are only used as descriptions.

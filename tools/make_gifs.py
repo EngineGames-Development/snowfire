@@ -31,7 +31,8 @@ def color(code):
 
 
 def load_font():
-    for name in ("consola.ttf", "DejaVuSansMono.ttf", "Menlo.ttc"):
+    """Nur frei lizenzierte Schriften (Cascadia Mono: OFL, DejaVu: freie Lizenz)."""
+    for name in ("CascadiaMono.ttf", "DejaVuSansMono.ttf"):
         try:
             return ImageFont.truetype(name, 15)
         except OSError:

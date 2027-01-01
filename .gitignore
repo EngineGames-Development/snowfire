@@ -4,3 +4,7 @@ __pycache__/
 build/
 dist/
 .venv/
+.repo-guard/
+.env
+.env.*
+!.env.example
