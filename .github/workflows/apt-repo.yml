@@ -1,0 +1,66 @@
+name: apt repository
+
+# Publishes all released .deb files as a signed apt repository on GitHub Pages.
+# The release workflow starts this after each release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: pages
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download every released package
+        run: |
+          for tag in $(gh release list --exclude-drafts --limit 100 --json tagName --jq '.[].tagName'); do
+            gh release download "$tag" --pattern '*.deb' --dir debs
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: sudo apt-get update && sudo apt-get install -y apt-utils gpg gpgv
+      - run: printf '%s' "$KEY" | gpg --batch --quiet --import
+        env:
+          KEY: ${{ secrets.APT_SIGNING_KEY }}
+      - run: sh packaging/build_apt_repo.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  # Follows the instructions from the README on clean systems.
+  test:
+    needs: deploy
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:12", "debian:13", "ubuntu:22.04", "ubuntu:24.04"]
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    steps:
+      - run: |
+          apt-get update
+          apt-get install -y curl ca-certificates
+          site=https://enginegames-development.github.io/snowfire
+          curl -fsSLo /usr/share/keyrings/snowfire.gpg --retry 8 --retry-all-errors $site/snowfire.gpg
+          echo "deb [signed-by=/usr/share/keyrings/snowfire.gpg] $site/apt ./" > /etc/apt/sources.list.d/snowfire.list
+          apt-get update -o APT::Update::Error-Mode=any
+          apt-get install -y snowfire
+          snowfire --version

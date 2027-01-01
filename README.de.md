@@ -22,7 +22,17 @@ cd snowfire
 python snowfire.py
 ```
 
-Für **apt, Homebrew, Scoop und pipx** stehen die Befehle in der
+**Debian ab 12 und Ubuntu ab 22.04:** einmal die signierte Paketquelle hinzufügen,
+danach kommen neue Versionen mit dem normalen `apt upgrade`:
+
+```sh
+sudo curl -fsSLo /usr/share/keyrings/snowfire.gpg https://enginegames-development.github.io/snowfire/snowfire.gpg
+echo "deb [signed-by=/usr/share/keyrings/snowfire.gpg] https://enginegames-development.github.io/snowfire/apt ./" | sudo tee /etc/apt/sources.list.d/snowfire.list
+sudo apt update
+sudo apt install snowfire
+```
+
+Für **Homebrew, Scoop und pipx** stehen die Befehle in der
 [englischen README](README.md#install).
 
 ## Die Szenen

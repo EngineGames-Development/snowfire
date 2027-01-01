@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
       - name: Check that tag, program and package files agree
@@ -26,6 +27,9 @@ jobs:
       - run: python3 -m unittest discover -s tests
       - run: packaging/build_deb.sh
       - run: gh release create "$GITHUB_REF_NAME" dist/*.deb snowfire.py --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: gh workflow run apt-repo.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
 

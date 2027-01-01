@@ -28,12 +28,18 @@ puts on a show, or **scroll to speed it up: the faster it goes, the more happens
 | **Windows** (Scoop) | `scoop bucket add snowfire https://github.com/EngineGames-Development/snowfire`<br>`scoop install snowfire/snowfire` |
 | **Anywhere** (pipx) | `pipx install git+https://github.com/EngineGames-Development/snowfire.git` |
 
-On Debian 12+ or Ubuntu 22.04+, download the package and let apt install it:
+On Debian 12+ or Ubuntu 22.04+, add the signed package source once. New versions
+then arrive with your normal `apt upgrade`:
 
 ```sh
-curl -fLO https://github.com/EngineGames-Development/snowfire/releases/download/v1.0.0/snowfire_1.0.0_all.deb
-sudo apt install ./snowfire_1.0.0_all.deb
+sudo curl -fsSLo /usr/share/keyrings/snowfire.gpg https://enginegames-development.github.io/snowfire/snowfire.gpg
+echo "deb [signed-by=/usr/share/keyrings/snowfire.gpg] https://enginegames-development.github.io/snowfire/apt ./" | sudo tee /etc/apt/sources.list.d/snowfire.list
+sudo apt update
+sudo apt install snowfire
 ```
+
+Prefer a single file? Every [release](https://github.com/EngineGames-Development/snowfire/releases/latest)
+has the `.deb` as well.
 
 Then run `snowfire`. Or skip installing and run the single file directly:
 
