@@ -19,19 +19,28 @@ In the spirit of [asciiquarium](https://robobunny.com/projects/asciiquarium/html
 One Python file, plain ASCII, no dependencies. Leave it running and the autopilot
 puts on a show, or **scroll to speed it up: the faster it goes, the more happens.**
 
-## Quick start
+## Install
+
+| System | Command |
+|---|---|
+| **Debian, Ubuntu** (apt) | see below |
+| **macOS, Linux** (Homebrew) | `brew tap EngineGames-Development/snowfire https://github.com/EngineGames-Development/snowfire`<br>`brew install EngineGames-Development/snowfire/snowfire` |
+| **Windows** (Scoop) | `scoop bucket add snowfire https://github.com/EngineGames-Development/snowfire`<br>`scoop install snowfire/snowfire` |
+| **Anywhere** (pipx) | `pipx install git+https://github.com/EngineGames-Development/snowfire.git` |
+
+On Debian 12+ or Ubuntu 22.04+, download the package and let apt install it:
+
+```sh
+curl -fLO https://github.com/EngineGames-Development/snowfire/releases/download/v1.0.0/snowfire_1.0.0_all.deb
+sudo apt install ./snowfire_1.0.0_all.deb
+```
+
+Then run `snowfire`. Or skip installing and run the single file directly:
 
 ```sh
 git clone https://github.com/EngineGames-Development/snowfire.git
 cd snowfire
 python snowfire.py
-```
-
-Or install it as a command with [pipx](https://pipx.pypa.io):
-
-```sh
-pipx install git+https://github.com/EngineGames-Development/snowfire.git
-snowfire
 ```
 
 ## The scenes

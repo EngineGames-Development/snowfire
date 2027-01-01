@@ -1,0 +1,10 @@
+{
+    "version": "1.0.0",
+    "description": "Snow, a fireplace and New Year's fireworks in your terminal",
+    "homepage": "https://github.com/EngineGames-Development/snowfire",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://raw.githubusercontent.com/EngineGames-Development/snowfire/v1.0.0/snowfire.py",
+    "hash": "2c95287221b85b8529468a251c7078760c82dfb52af8126242fc9131af61a998",
+    "bin": "snowfire.py"
+}

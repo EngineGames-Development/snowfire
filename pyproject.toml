@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "snowfire"
-version = "1.0.0"
+dynamic = ["version"]
 description = "Snow, a fireplace and New Year's fireworks in your terminal, in the spirit of asciiquarium"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -22,3 +22,6 @@ snowfire = "snowfire:main"
 
 [tool.setuptools]
 py-modules = ["snowfire"]
+
+[tool.setuptools.dynamic]
+version = { attr = "snowfire.__version__" }

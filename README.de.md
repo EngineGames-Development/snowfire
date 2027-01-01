@@ -22,6 +22,9 @@ cd snowfire
 python snowfire.py
 ```
 
+Für **apt, Homebrew, Scoop und pipx** stehen die Befehle in der
+[englischen README](README.md#install).
+
 ## Die Szenen
 
 **❄️ Schnee:** Ein Dorf im Schnee mit Tieren, Schlitten, Zug und Ufo. Der Himmel folgt

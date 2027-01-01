@@ -19,6 +19,8 @@ import shutil
 import sys
 import time
 
+__version__ = "1.0.0"
+
 MIN_W, MIN_H = 34, 14
 SLOWEST, FASTEST = 0.25, 8.0
 HELP = "scrollen: Tempo  1 Schnee  2 Kamin  3 Silvester  a: Autopilot  q: Ende"
@@ -1117,6 +1119,7 @@ def main():
         epilog="Tasten: " + HELP)
     p.add_argument("scene", nargs="?", choices=SCENES,
                    help="ohne Angabe: Schnee, am 31.12. und 1.1. Silvester")
+    p.add_argument("--version", action="version", version=f"snowfire {__version__}")
     p.add_argument("--message", default="", metavar="TEXT",
                    help="Text, den die Drohnen an Silvester schreiben")
     p.add_argument("--no-auto", action="store_true", help="ohne Autopilot starten")
